@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조한익 — 네오플 개발전략지원실 Senior CEO Staff 지원</title>
+<meta name="description" content="22년 게임 PM/PD. CEO 스텝 4년. 개발전략지원실 Senior CEO Staff 지원 포트폴리오.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg:        #faf8f5;
+    --surface:   #ffffff;
+    --line:      #e3ddd4;
+    --ink:       #1c1a17;
+    --ink-soft:  #55504a;
+    --ink-faint: #8b847b;
+    --accent:    #a8532b;
+    --accent-bg: #f8ece4;
+    --tag-bg:    #f0ebe3;
+    --tint:      #f2ece2;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:        #161513;
+      --surface:   #1e1c19;
+      --line:      #332f2a;
+      --ink:       #eee9e2;
+      --ink-soft:  #b0a89e;
+      --ink-faint: #7d756b;
+      --accent:    #e29063;
+      --accent-bg: #2c211a;
+      --tag-bg:    #2a2622;
+      --tint:      #1b1916;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", -apple-system, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    /* 한글은 기본값이면 단어 중간에서 잘린다 ("빌드/업데이트" → "빌 / 드/업데이트").
+       keep-all 이면 어절 단위로 끊긴다. */
+    word-break: keep-all;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: currentColor; }
+
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* 하나의 긴 문서처럼 읽히지 않도록 섹션 배경을 번갈아 준다.
+     선 하나보다 구간이 잘 나뉘고, 흰 카드도 또렷해진다. */
+  section { padding-block: 64px; background: var(--bg); }
+  section:nth-of-type(even) { background: var(--tint); }
+  h2 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lede {
+    margin: 0 0 32px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* ---------- 히어로 ---------- */
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, #1d1a16 0%, #14120f 100%);
+    color: #f4f0ea;
+    overflow: hidden;
+  }
+  .hero-inner { padding-block: 84px 60px; }
+  .eyebrow {
+    margin: 0 0 16px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: rgba(244,240,234,.55);
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 56px;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: #fff;
+  }
+  .role {
+    margin: 0 0 26px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #e8a075;
+  }
+  .pitch {
+    margin: 0;
+    max-width: 60ch;
+    font-size: 17.5px;
+    color: rgba(244,240,234,.78);
+  }
+  .pitch strong { color: #fff; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 44px;
+    padding-top: 34px;
+    border-top: 1px solid rgba(244,240,234,.18);
+  }
+  .hero-stats b {
+    display: block;
+    font-size: 44px;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: #fff;
+  }
+  .hero-stats b i {
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 700;
+    margin-left: 3px;
+    color: #e8a075;
+  }
+  .hero-stats span {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(244,240,234,.58);
+  }
+  .hero-meta {
+    margin: 24px 0 0;
+    font-size: 14px;
+    color: rgba(244,240,234,.62);
+  }
+
+
+  /* ---------- 상단 고정 바 + 목차 ---------- */
+  /* 히어로 뒤에 두어, 히어로는 깨끗하게 보이고 스크롤이 닿으면 그때 붙는다.
+     (position:sticky 라 자바스크립트가 필요 없다) */
+  .pagenav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .pagenav ul {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    height: 50px;
+    overflow-x: auto;
+  }
+  .pagenav a {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    border-bottom: 0;
+    white-space: nowrap;
+  }
+  .pagenav a:hover { color: var(--accent); }
+  /* 고정 바가 제목을 가리지 않도록 */
+  section[id] { scroll-margin-top: 50px; }
+
+  .toc { background: var(--tint); border-bottom: 1px solid var(--line); padding-block: 40px; }
+  .toc-label {
+    margin: 0 0 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 16px;
+  }
+  .toc-list li { counter-increment: toc; }
+  .toc-list a {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    align-items: baseline;
+    gap: 4px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .toc-list a::before {
+    content: counter(toc, decimal-leading-zero);
+    grid-row: span 2;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .toc-list a:hover { border-color: var(--accent); transform: translateX(2px); }
+  .toc-list b { font-size: 16px; letter-spacing: -0.02em; }
+  .toc-list span { grid-column: 2; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* ---------- 강점 ---------- */
+  .strengths { display: grid; gap: 16px; }
+  .card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -20px rgba(0,0,0,.35);
+  }
+  /* 번호를 크게 깔아 카드마다 표정을 준다. 읽는 정보가 아니라 질감이다. */
+  .card::after {
+    content: attr(data-n);
+    position: absolute;
+    top: -6px;
+    right: 16px;
+    font-size: 92px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+    opacity: .07;
+    pointer-events: none;
+  }
+  .card h3 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card h3 .n {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border-radius: 4px;
+    padding: 2px 7px;
+    letter-spacing: 0.06em;
+  }
+  .card p { margin: 0 0 12px; color: var(--ink-soft); font-size: 16px; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 15.5px; color: var(--ink-soft); }
+  .card li { margin-bottom: 4px; }
+  .card li b { color: var(--ink); }
+
+  /* ---------- 대표 성과 ---------- */
+  /* 항목이 4개다. auto-fit 이 3열을 만들어 둘째 줄에 하나만 남았다.
+     2열로 고정하면 2x2 로 맞고 카드가 넓어져 줄바꿈도 줄어든다. */
+  .wins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .win {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -20px rgba(0,0,0,.35);
+  }
+  .win h3 { margin: 0 0 2px; font-size: 18px; letter-spacing: -0.02em; }
+  .win .meta { font-size: 13px; color: var(--ink-faint); margin-bottom: 12px; }
+  .win .figs { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+  .win .figs div b { display: block; font-size: 26px; letter-spacing: -0.02em; line-height: 1.2; color: var(--accent); }
+  .win .figs div span { font-size: 12.5px; color: var(--ink-faint); }
+  .win p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+  /* ---------- 전 주기 ---------- */
+  .cycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .step { background: var(--surface); padding: 18px 16px; }
+  .step .no {
+    display: inline-grid;
+    place-items: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .step h3 { margin: 10px 0 6px; font-size: 16px; letter-spacing: -0.02em; }
+  .step p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+
+
+  /* ---------- 경력 ---------- */
+  /* 열 배치만으로는 목록으로 읽힌다. 레일과 점을 넣어 시간축으로 보이게 한다. */
+  .jobs { position: relative; }
+  .jobs::before {
+    content: "";
+    position: absolute;
+    left: 159px;
+    top: 26px;
+    bottom: 26px;
+    width: 2px;
+    background: var(--line);
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 4px 44px;
+    padding: 20px 0;
+  }
+  .job .when { position: relative; }
+  .job .when::after {
+    content: "";
+    position: absolute;
+    right: -15px;
+    top: 0.5em;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .job .when { font-size: 14px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .job .who { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 2px; }
+  .job .what { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+  .job .title {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border-radius: 4px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  .ai-cta { margin: 0; font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+  @media (max-width: 520px) {
+    .ai-shots { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- 툴 ---------- */
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .tool { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 26px -20px rgba(0,0,0,.35); }
+  .tool h3 { margin: 0 0 10px; font-size: 16px; letter-spacing: -0.02em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip { font-size: 13px; background: var(--tag-bg); border-radius: 999px; padding: 3px 11px; color: var(--ink-soft); }
+  .tool p { margin: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ---------- 학력·자격 ---------- */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .facts dl { margin: 0; }
+  .facts dt { font-size: 13px; color: var(--ink-faint); }
+  .facts dd { margin: 0 0 12px; font-size: 16px; }
+
+  /* ---------- 연락처 ---------- */
+  .contact a { font-size: 19px; font-weight: 700; }
+  .contact .line { margin-bottom: 8px; }
+  .contact .label { display: inline-block; min-width: 72px; font-size: 14px; color: var(--ink-faint); font-weight: 400; }
+
+  footer { padding: 32px 0 56px; font-size: 13.5px; color: var(--ink-faint); border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .toc-list { grid-template-columns: 1fr; }
+    .wins { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 20px 24px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero-inner { padding-block: 52px 44px; }
+    .hero h1 { font-size: 38px; }
+    .role { font-size: 18px; }
+    .hero-stats b { font-size: 34px; }
+    section { padding-block: 48px; }
+    .card::after { font-size: 68px; right: 10px; }
+    /* 한 열로 접히면 레일이 갈 자리가 없다 */
+    .jobs::before { display: none; }
+    .job .when::after { display: none; }
+    .job { grid-template-columns: 1fr; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .job:first-child { border-top: 0; }
+    .job .when { order: 2; }
+  }
+
+  /* ---------- 인쇄 / PDF ---------- */
+  @media print {
+    /* 지원서에 첨부해 화면으로 보는 용도다. 색을 죽이지 않고 그대로 살린다. */
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 0; }
+    body { background: #fff; font-size: 10.5pt; }
+    .wrap { max-width: none; padding: 0 15mm; }
+    section { padding-block: 34px; }
+    .hero-inner { padding-block: 40px 34px; }
+    /* 섹션 전체를 한 장에 가두면 페이지마다 큰 여백이 생긴다.
+       쪼개지면 안 되는 것은 섹션이 아니라 카드 한 장이다. */
+    .card, .win, .tool, .game, .job, .step, .facts dl { break-inside: avoid; }
+    .games { grid-template-columns: repeat(4, 1fr); }
+    .pagenav { display: none; }
+    /* 화면 전용 효과는 인쇄에서 의미가 없다 */
+    .card, .win, .tool, .game { box-shadow: none; }
+    .game { transition: none; }
+  }
+</style>
+<style>
+  /* ---------- 자격요건 대조표 ---------- */
+  /* 검토자가 공고를 보며 한 줄씩 체크할 수 있어야 한다.
+     왼쪽은 공고 문구 그대로, 오른쪽은 근거. 순서도 공고 순서를 따른다. */
+  .fit { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .fit-row { display: grid; grid-template-columns: 1fr 1.25fr; border-top: 1px solid var(--line); }
+  .fit-row:first-child { border-top: 0; }
+  .fit-row > div { padding: 16px 18px; }
+  .fit-req { background: var(--tint); font-size: 15px; font-weight: 700; line-height: 1.55; }
+  .fit-req .tag {
+    display: inline-block; margin-bottom: 6px; padding: 1px 7px; border-radius: 4px;
+    background: var(--accent); color: #fff; font-size: 11px; letter-spacing: .04em;
+  }
+  .fit-me { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+  .fit-me b { color: var(--ink); }
+  .fit-me .ok { color: var(--accent); font-weight: 700; }
+  @media (max-width: 720px) {
+    .fit-row { grid-template-columns: 1fr; }
+    .fit-row > div + div { border-top: 1px solid var(--line); }
+  }
+  .note {
+    margin: 24px 0 0; padding: 16px 18px;
+    background: var(--accent-bg); border-radius: 8px;
+    font-size: 14.5px; color: var(--ink-soft); line-height: 1.7;
+  }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">네오플 &middot; 개발전략지원실 Senior CEO Staff 지원</p>
+    <h1>조한익</h1>
+    <p class="role">개발 · 사업 PM / 게임 PD &middot; 22년</p>
+    <p class="pitch">
+      최근 4년간 <strong>CEO 스텝 업무</strong>를 수행하며 상위 개발 방향성 설계와
+      의사결정 미팅을 주관했습니다. 제품 비전부터 BM·성장 구조까지의 설계 문서와
+      사업계획서를 직접 작성해 왔고, <strong>복잡한 정보를 의사결정 관점의 내러티브로
+      재구성하는 일</strong>이 제 일의 중심이었습니다.
+    </p>
+
+    <div class="hero-stats">
+      <div><b>22<i>년</i></b><span>게임업계 경력 (요건 8년 이상)</span></div>
+      <div><b>4<i>년</i></b><span>CEO 스텝 · PM/QA 그룹 리드</span></div>
+      <div><b>20<i>개</i></b><span>담당 타이틀 · 7개 장르</span></div>
+      <div><b>5<i>종</i></b><span>게임화 IP 계약 협상</span></div>
+    </div>
+    <p class="hero-meta">한국 · 중국 · 일본 · 대만 · 태국 협업 &nbsp;·&nbsp; 모바일 · PC온라인 · Steam · PS5</p>
+  </div>
+</header>
+
+<nav class="pagenav">
+  <ul>
+    <li><a href="#fit">자격요건 대조</a></li>
+    <li><a href="#core">핵심 역량</a></li>
+    <li><a href="#work">담당 업무</a></li>
+    <li><a href="#career">경력</a></li>
+  </ul>
+</nav>
+
+<div class="toc">
+  <div class="wrap">
+    <p class="toc-label">이 문서의 구성</p>
+    <ol class="toc-list">
+      <li><a href="#fit"><b>자격요건 대조</b><span>공고 요건 한 줄씩, 제 근거와 나란히</span></a></li>
+      <li><a href="#core"><b>핵심 역량 네 가지</b><span>보고·내러티브·조율·AI 툴</span></a></li>
+      <li><a href="#work"><b>담당 업무 매칭</b><span>공고의 다섯 가지 업무별 수행 경험</span></a></li>
+      <li><a href="#career"><b>경력 요약</b><span>22년 · 10개 회사</span></a></li>
+    </ol>
+  </div>
+</div>
+
+<section id="fit">
+  <div class="wrap">
+  <h2>Requirements</h2>
+  <p class="lede">자격요건 대조</p>
+  <p style="margin:-18px 0 26px; color:var(--ink-soft); font-size:16px; max-width:64ch;">
+    공고의 자격요건을 순서 그대로 왼쪽에 두고, 오른쪽에 해당 경험을 적었습니다.
+  </p>
+
+  <div class="fit">
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">필수</span><br>게임, 컨설팅, 전략 기획 등 관련 분야에서 8년 이상 경험</div>
+      <div class="fit-me"><span class="ok">22년</span> — 2004년부터 게임 개발과 서비스. 사업 PM · 개발 PM · 제작 PD · 사업총괄을 거쳤습니다.</div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">필수</span><br>경영진 대상 보고/제안 문서 제작 경험이 풍부하고, 프로페셔널한 커뮤니케이션 스킬</div>
+      <div class="fit-me"><span class="ok">CEO 스텝 업무 수행</span> (프레스에이, 2022~2026). 상위 개발 방향성 설계와 <b>상위 의사결정 미팅 주관</b>. 제품 비전·목표를 정의한 마스터맵, 상점·BM 설계서, 성장·보상 구조 설계서, 사업계획서를 직접 작성했습니다.</div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">필수</span><br>복잡한 정보를 의사결정 관점의 내러티브로 재구조화하는 역량</div>
+      <div class="fit-me">제품 문서를 <b>「최종 비전·목표 → Key Success Factors → 근거」</b> 구조로 재구성해 왔습니다. IP 라이선싱에서는 인지도 조사와 수권 비용 시뮬레이션으로 <b>협상 테이블에 올릴 근거를 먼저 만들고</b> Key Term을 작성했습니다.</div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">필수</span><br>전략 자료 작성 및 데이터 분석을 위한 오피스/AI 툴 숙련도</div>
+      <div class="fit-me"><span class="ok">AI 도구를 직접 만들어 운영 중</span>입니다. 업무 자동화 봇과 시장 탐지 수집기를 설계·구현해 NAS에서 24시간 가동하고 있습니다. 쓰는 수준을 넘어 <b>어디에 쓰고 어디에 쓰지 않을지를 설계</b>합니다. &rarr; <a href="ai.html">상세</a></div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">필수</span><br>높은 기밀 정보 감수성과 조직 감각을 바탕으로 스탭 조직 업무 수행에 적합</div>
+      <div class="fit-me">CEO 스텝으로 미공개 제품 전략과 사업계획을 다뤘습니다. <b>이 문서에 전 직장의 산출물을 싣지 않은 것도 같은 판단입니다.</b> PM·QA 두 직군을 묶은 그룹 리드로 조직을 운영했습니다.</div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">필수</span><br>다양한 장르의 게임에 대한 깊은 관심과 이해</div>
+      <div class="fit-me">MMORPG · MORPG · 캐주얼 · 퍼즐 · 슈팅 · 메타버스 · 카드 등 <b>20개 타이틀</b>. 모바일 · PC 온라인 · Steam · PS5 전 플랫폼. 현재도 개인 프로젝트로 게임을 직접 제작 중입니다.</div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">우대</span><br>게임·엔터테인먼트 업계 내 전략/경영기획/사업개발 관련 업무</div>
+      <div class="fit-me">라인 한-중 합작법인에서 <b>게임화 IP 5종 계약</b>(짱구·북두의권·페어리테일·테라·아키에이지)을 주도했습니다. Glohow에서는 게임 사업 총괄로 카카오게임즈 동남아 지사 역할을 수행했습니다.</div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">우대</span><br>해외 거주 경험 또는 비즈니스 영어/중국어 역량</div>
+      <div class="fit-me">북경 합작법인 <b>란투게임즈 제작지원 총괄 4년 5개월</b>. 현지 개발 PM 조직을 세팅·교육했고, 대련 네이버차이나 분석팀 교육도 담당했습니다. 중국(T2CN)·일본(HUE)·대만(X-Legend) 파트너사를 관리했고 태국 직원 교육도 수행했습니다.</div>
+    </div>
+    <div class="fit-row">
+      <div class="fit-req"><span class="tag">우대</span><br>해외 출장에 결격 사유 없음</div>
+      <div class="fit-me"><span class="ok">결격 사유 없음.</span> 중국·대만·일본 현지 업무를 상시 수행해 왔습니다.</div>
+    </div>
+  </div>
+
+  <p class="note">
+    <b>산출물에 관하여.</b> 제품 마스터맵, 상점·BM 설계서, 성장·보상 설계서, 사업계획서 등
+    실제 작성 문서가 있으나 전 직장의 미공개 자료이므로 이 문서에는 싣지 않았습니다.
+    <b>면접 시 적법한 범위에서 구조와 작성 방식을 설명드리겠습니다.</b>
+  </p>
+  </div>
+</section>
+
+<section id="core">
+  <div class="wrap">
+  <h2>Core</h2>
+  <p class="lede">핵심 역량 네 가지</p>
+
+  <div class="strengths">
+    <article class="card" data-n="01">
+      <h3>CEO · 경영진 보고와 의사결정 지원</h3>
+      <p>최근 4년간 CEO 스텝으로 일했습니다. 보고서를 받아 정리하는 자리가 아니라, <b>무엇을 결정해야 하는지를 먼저 정의하는 자리</b>였습니다.</p>
+      <ul>
+        <li>상위 개발 방향성 설계 및 <b>상위 의사결정 미팅 주관</b>.</li>
+        <li>제품 비전·목표, 상점·BM, 성장·보상 구조를 각각 설계 문서로 작성.</li>
+        <li>해외 퍼블리셔 커뮤니케이션 및 사업 방향성 수립.</li>
+        <li>개발 PM 실무 가이드를 문서로 만들어 팀에 배포 — <b>보고 산출물의 품질 기준을 문서로 고정</b>하는 방식입니다.</li>
+      </ul>
+    </article>
+
+    <article class="card" data-n="02">
+      <h3>복잡한 정보의 내러티브 재구성</h3>
+      <p>자료가 많아서 결정이 안 되는 것이 아니라, <b>결정의 축이 안 잡혀서</b> 결정이 안 됩니다.</p>
+      <ul>
+        <li>제품 문서를 <b>「비전·목표 → Key Success Factors → 근거」</b> 한 줄기로 재구성.</li>
+        <li>IP 라이선싱 — 인지도 조사와 <b>수권 비용 시뮬레이션</b>으로 숫자를 먼저 만들고 Key Term을 작성해 협상에 들어갔습니다.</li>
+        <li>경쟁작 유료화 분석, 컨텐츠 순환구조 분석을 개발 제안으로 전환.</li>
+        <li>대련 네이버차이나 분석팀 대상 게임 분석 교육 및 리포트 발표·공유.</li>
+      </ul>
+    </article>
+
+    <article class="card" data-n="03">
+      <h3>전사 전략 태스크의 정의 · 실행 · 조율</h3>
+      <p>전략은 문서로 끝나지 않습니다. 누가 언제까지 무엇을 하는지로 바뀌어야 움직입니다.</p>
+      <ul>
+        <li><b>Glohow 게임 사업 총괄</b> — 카카오게임즈 동남아 지사 역할 수행, 대만 오딘 런칭 총괄.</li>
+        <li>신규·라이브 프로젝트를 동시에 관리 (가디언 테일즈, 월드 프리퍼, 사천성 시리즈).</li>
+        <li>내·외부 유관부서 조율 — 퍼블리셔, 외주, 현지 법인, 마케팅·운영 조직.</li>
+        <li>사이드불릿 Steam·PS5 런칭부터 라이브 운영, <b>프로젝트 클로징까지</b> 전 주기 수행.</li>
+      </ul>
+    </article>
+
+    <article class="card" data-n="04">
+      <h3>AI 툴 — 쓰는 수준이 아니라 만들어 운영</h3>
+      <p>공고의 <b>"전략 자료 작성 및 데이터 분석을 위한 오피스/AI 툴 숙련도"</b>에 대한 답입니다.</p>
+      <ul>
+        <li><b>업무 자동화 봇</b> — 배정·확인·승인·다음 공정 연결을 자동화해 NAS에서 24시간 가동 중.</li>
+        <li><b>시장 탐지 수집기</b> — 흥행 전 단계 신작을 5개 축으로 점수화. 수집·채점 전 과정에서 LLM 호출 0회로 설계해 운영비를 들이지 않습니다.</li>
+        <li>판단 기준을 사람의 버튼이 아니라 <b>시스템 상태 변화</b>에 두는 방식으로 설계.</li>
+        <li>구현물과 설계 근거는 별도 페이지에 정리했습니다. &rarr; <a href="ai.html"><b>AI 활용 포트폴리오</b></a></li>
+      </ul>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+  <h2>Scope</h2>
+  <p class="lede">담당 업무 매칭</p>
+
+  <div class="cycle">
+    <div class="step">
+      <div class="no">01</div>
+      <h3>경영진 보고 자료 기획·작성</h3>
+      <p>CEO 스텝으로 4년. 제품 비전·BM·성장 구조 설계 문서와 사업계획서 작성.</p>
+    </div>
+    <div class="step">
+      <div class="no">02</div>
+      <h3>의사결정 내러티브로 문서화</h3>
+      <p>비전 → KSF → 근거 구조. 수권 비용 시뮬레이션으로 협상 근거 제작.</p>
+    </div>
+    <div class="step">
+      <div class="no">03</div>
+      <h3>전략 태스크 정의·실행·조율</h3>
+      <p>게임 사업 총괄, 대만 런칭 총괄, 신규·라이브 동시 관리.</p>
+    </div>
+    <div class="step">
+      <div class="no">04</div>
+      <h3>유관부서 커뮤니케이션·취합</h3>
+      <p>해외 퍼블리셔, 합작법인, 파트너사(중·일·대만), 마케팅·운영 조직.</p>
+    </div>
+    <div class="step">
+      <div class="no">05</div>
+      <h3>산출물 품질 기준 수립</h3>
+      <p>PM·QA 그룹 리드. 개발 PM 실무 가이드를 문서로 만들어 배포·관리.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+  <h2>Career</h2>
+  <p class="lede">22년, 10개 회사</p>
+
+  <div class="jobs">
+  <div class="job">
+    <div class="when">2022.10 – 2026.06</div>
+    <div>
+      <p class="who">프레스에이<span class="title">Lead</span></p>
+      <p class="what"><b>CEO 스텝 업무</b> 및 PM · QA 그룹 리드. 상위 개발 방향성 설계와 상위 의사결정 미팅 주관. 쿠키런: 오븐스매시 런칭 준비, 사이드불릿 Steam·PS5 런칭 및 클로징. 해외 퍼블리셔 커뮤니케이션 및 사업 방향성 수립.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2022.01 – 2022.09</div>
+    <div>
+      <p class="who">Glohow<span class="title">Head of Game Project</span></p>
+      <p class="what"><b>게임 사업 총괄.</b> 카카오게임즈 동남아 지사 역할 수행, 대만 오딘 런칭 총괄 및 라이브 서비스. 가디언 테일즈·월드 프리퍼 관리, 태국 직원 교육.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2020.07 – 2021.12</div>
+    <div>
+      <p class="who">넵튠<span class="title">Lead PD</span></p>
+      <p class="what">토이스튜디오 제작 PD. 개발 인력·일정 관리 및 기획 파트장 겸업. 사천성 시리즈 라이브 운영, 신작 셋업.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2019.12 – 2020.06</div>
+    <div>
+      <p class="who">네이버 Z<span class="title">PM</span></p>
+      <p class="what">제페토 메타버스 내 게임 퍼블리싱 <b>사업계획 수립</b>, 외부 개발사 섭외.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2015.07 – 2019.11</div>
+    <div>
+      <p class="who">라인업<span class="title">Lead</span></p>
+      <p class="what">한-중 합작법인 <b>란투게임즈(북경) 제작지원 총괄.</b> 현지 개발 PM 조직 세팅·교육, 테라 클래식 한국 런칭. <b>게임화 IP 5종 계약</b> — 인지도 조사, 수권 비용 시뮬레이션, Key Term 작성, IP사 협상. 대련 네이버차이나 분석팀 교육.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2011.08 – 2015.05</div>
+    <div>
+      <p class="who">NHN 스타피쉬<span class="title">책임 PD</span></p>
+      <p class="what">라인 도저 제작 PD — 출시 3개월 누적 44억, 월 DAU 100만. 모바일 사업 PM으로 경쟁작 유료화·시장 분석 및 개발 제안. 일본 서비스 운영.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2010.04 – 2011.07</div>
+    <div>
+      <p class="who">갈라랩<span class="title">과장</span></p>
+      <p class="what">아이엘 온라인 국내 사업 PM. 실패 원인 분석 기반 재런칭 개선 방향 제시, 일본 OBT 상용화 기획.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2008.03 – 2009.06</div>
+    <div>
+      <p class="who">위메이드엔터테인먼트<span class="title">대리</span></p>
+      <p class="what">타르타로스 온라인 국내 사업 PM. 외부 개발사·업데이트 관리, 부분 유료화 아이템 기획 및 상용화 준비.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2005.11 – 2008.02</div>
+    <div>
+      <p class="who">한빛소프트<span class="title">사원</span></p>
+      <p class="what">네오스팀 온라인 해외·국내 사업 PM. <b>중국(T2CN)·일본(HUE)·대만(X-Legend) 파트너사 관리</b>, 현지 매출·동접 관리 및 보고. Flagship Studios 게임 분석 및 아시아 런칭.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div class="when">2004.02 – 2005.01</div>
+    <div>
+      <p class="who">디시인사이드<span class="title">사원</span></p>
+      <p class="what">온·오프라인 프로모션 기획. 광고주 고객층 분석 기반 이벤트 기획 및 결과 분석.</p>
+    </div>
+  </div>
+  </div>
+
+  <div class="facts" style="margin-top:32px;">
+    <dl><dt>학력</dt><dd>가천대학교(구 경원대) 기계공학 학사<br><span style="font-size:13px;color:var(--ink-faint)">1998.03 – 2006.02 졸업</span></dd></dl>
+    <dl><dt>자격증</dt><dd>정보처리기사 1급<br><span style="font-size:13px;color:var(--ink-faint)">2005.06.13 · 한국산업인력공단</span></dd></dl>
+    <dl><dt>병역</dt><dd>육군 병장 만기제대<br><span style="font-size:13px;color:var(--ink-faint)">1999.06 – 2001.08</span></dd></dl>
+  </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+  <h2>Contact</h2>
+  <p class="lede">연락처</p>
+  <div class="line"><span class="label">이메일</span> <a href="mailto:hanigicall@naver.com">hanigicall@naver.com</a></div>
+  <div class="line"><span class="label">거주지</span> <span style="font-size:16px;color:var(--ink-soft)">경기도 용인시</span></div>
+  <div class="line" style="margin-top:18px;">
+    전체 경력 포트폴리오 <a href="index.html"><b>billy7869.github.io</b></a><br>
+    AI 활용 포트폴리오 <a href="ai.html"><b>billy7869.github.io/ai.html</b></a>
+  </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  조한익 · 네오플 개발전략지원실 Senior CEO Staff 지원<br>
+  본 문서의 수치는 입사지원서 및 경력기술서 기재 내용에 근거합니다.
+</footer>
+
+</body>
+</html>
