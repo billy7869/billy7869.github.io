@@ -257,7 +257,28 @@
     object-fit: contain;
     border-bottom: 1px solid var(--line);
   }
-  .win-link { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+  .win-link { margin: 0 0 6px; }
+  /* 눈에 띄는 링크 버튼 */
+  .btn {
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    border-bottom: 0;
+    box-shadow: 0 2px 8px -2px rgba(168,83,43,.5);
+  }
+  .btn:hover { opacity: .88; border-bottom: 0; }
+  /* 인쇄물에서는 버튼을 눌러도 소용이 없으니 주소를 같이 보인다 */
+  @media print {
+    .btn { box-shadow: none; }
+    .btn[data-url]::after { content: " (" attr(data-url) ")"; font-weight: 400; }
+  }
+
   /* 화면에는 영상이 바로 있으니 숨기고, PDF 에서만 링크로 대체한다
      (PDF 는 영상을 재생하지 못한다) */
   .print-only { display: none; }
@@ -471,7 +492,7 @@
       </div>
       <p>아직 안 터졌지만 <b>지금 오르는 중인</b> 인디게임을 매일 찾아냅니다.
       모멘텀·품질·화력·스트리머 적합도·숨은보석 5개 축을 따로 점수화합니다.</p>
-      <p class="win-link"><a href="https://steamradar.ddns.net" target="_blank" rel="noopener">실제 구동 중인 대시보드 &rarr;</a></p>
+      <p class="win-link"><a class="btn" href="https://steamradar.ddns.net" target="_blank" rel="noopener" data-url="steamradar.ddns.net">실제 구동 중인 대시보드 &rarr;</a></p>
       <div class="knowhow">
         <p class="kh-label">내가 넣은 노하우</p>
         <ol class="kh-flow">
@@ -493,7 +514,7 @@
       </div>
       <p>배정 → 확인 → 작업물 감지 → PD 승인 → 다음 공정 연결까지,
       PM이 따라다니며 챙기던 일을 Slack · Kitsu · git 을 잇는 봇이 대신합니다.</p>
-      <p class="win-link"><a href="https://artpm.tail483624.ts.net" target="_blank" rel="noopener">라이브 데모 보기 &rarr;</a></p>
+      <p class="win-link"><a class="btn" href="https://artpm.tail483624.ts.net" target="_blank" rel="noopener" data-url="artpm.tail483624.ts.net">라이브 데모 보기 &rarr;</a></p>
       <div class="knowhow">
         <p class="kh-label">내가 넣은 노하우</p>
         <ol class="kh-flow">
@@ -509,7 +530,7 @@
              controls playsinline preload="none" width="500" height="964">
         플레이 영상을 재생할 수 없는 브라우저입니다.
       </video>
-      <p class="win-link print-only"><a href="video/yokai-poker.mp4">플레이 영상 보기 &rarr;</a></p>
+      <p class="win-link print-only"><a class="btn" href="video/yokai-poker.mp4" data-url="billy7869.github.io/video/yokai-poker.mp4">플레이 영상 보기 &rarr;</a></p>
       <h3>3. 요괴 포커</h3>
       <p class="meta">yokai-poker &middot; 모바일 게임 &middot; 개발 중</p>
       <div class="figs">
