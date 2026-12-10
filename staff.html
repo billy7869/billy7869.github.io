@@ -428,6 +428,8 @@
     /* 섹션 전체를 한 장에 가두면 페이지마다 큰 여백이 생긴다.
        쪼개지면 안 되는 것은 섹션이 아니라 카드 한 장이다. */
     .card, .win, .tool, .game, .job, .step, .facts dl { break-inside: avoid; }
+    /* 맡아온 범위 5칸은 한 묶음 — 마지막 칸만 다음 쪽으로 넘어가지 않게 */
+    .cycle { break-inside: avoid; }
     .games { grid-template-columns: repeat(4, 1fr); }
     .pagenav { display: none; }
     /* 화면 전용 효과는 인쇄에서 의미가 없다 */
