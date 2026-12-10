@@ -437,13 +437,11 @@
 <header class="hero">
   <div class="wrap hero-inner">
     <p class="eyebrow">조한익 &middot; AI 활용 포트폴리오</p>
-    <h1>AI를 활용해 제작 중인<br>업무 도구 및 게임</h1>
-    <p class="role">현장 경험을 설계로 옮긴 세 가지</p>
+    <h1>반복 업무를 찾아<br>직접 자동화한 두 가지</h1>
+    <p class="role">개발 조직 관리 · 게임 시장 분석</p>
     <p class="pitch">
-      AI를 <strong>"활용한다"</strong>는 말로는 부족하다고 생각했습니다.
-      PM으로 일하며 반복해서 부딪힌 병목을 직접 자동화해 실제로 운영하고 있습니다.
-      세 도구 모두 <strong>문제 정의와 설계는 제가</strong> 했고, 구현은 Claude Code와 함께,
-      운영은 NAS에서 돌아갑니다.
+      PM으로 일하며 반복해서 부딪힌 병목을 <strong>직접 자동화</strong>했고, 지금도 매일 돌아가고 있습니다.
+      무엇을 만들지 정하고 어떻게 돌아갈지 <strong>설계한 것은 저</strong>이고, 구현은 AI와 함께 했습니다.
     </p>
 
   </div>
@@ -451,20 +449,18 @@
 
 <nav class="pagenav">
   <ul>
-    <li><a href="#tool-steam">스팀 인디 레이더</a></li>
-    <li><a href="#tool-art">아트 PM 툴</a></li>
-    <li><a href="#tool-game">요괴 포커</a></li>
+    <li><a href="#tool-art">개발 공정 자동화</a></li>
+    <li><a href="#tool-steam">시장 모니터링</a></li>
     <li><a href="#career">지원 포트폴리오</a></li>
   </ul>
 </nav>
 
 <div class="toc">
   <div class="wrap">
-    <p class="toc-label">제작 중인 것</p>
+    <p class="toc-label">운영 중인 것</p>
     <ol class="toc-list">
-      <li><a href="#tool-steam"><b>스팀 인디 레이더</b><span>흥행 전 인디게임 탐지 · 5축 스코어링</span></a></li>
-      <li><a href="#tool-art"><b>아트 PM 자동화 툴</b><span>Slack + Kitsu + git 봇 · NAS 24시간 운영</span></a></li>
-      <li><a href="#tool-game"><b>요괴 포커</b><span>모바일 게임 · 포커 던전 크롤러 · 개발 중</span></a></li>
+      <li><a href="#tool-art"><b>개발 공정 자동화 툴</b><span>배정·확인·승인·다음 공정 연결을 자동으로</span></a></li>
+      <li><a href="#tool-steam"><b>시장 모니터링 도구</b><span>흥행 전 신작을 매일 찾아 점수화</span></a></li>
     </ol>
   </div>
 </div>
@@ -473,79 +469,53 @@
 <section id="projects">
   <div class="wrap">
   <h2>Projects</h2>
-  <p class="lede">AI를 활용해 제작 중인 업무 도구 및 게임</p>
+  <p class="lede">업무 문제를 푼 두 가지</p>
   <p style="margin:-18px 0 28px; color:var(--ink-soft); font-size:16px; max-width:64ch;">
-    세 가지 모두 <b>무엇을 만들지 정하고 어떻게 돌아갈지 설계한 것은 저</b>이고,
-    구현을 AI와 함께 했습니다. 아래는 각각에 어떤 현장 경험이 들어갔는지입니다.
+    둘 다 실제로 겪은 업무 문제에서 출발했습니다. 아래는 각각 어떤 문제였고, 어떤 판단으로 설계했는지입니다.
   </p>
 
   <div class="wins">
 
-    <article class="win" id="tool-steam">
-      <img class="win-shot" src="img/shot-steam.jpg" alt="Steam Indie Radar 대시보드 화면" width="1200" height="750" loading="lazy" decoding="async">
-      <h3>1. 스팀 인디 레이더</h3>
-      <p class="meta">steam-indie-radar &middot; 매일 자동 수집 중</p>
-      <div class="figs">
-        <div><b>1,180개</b><span>수집한 신작</span></div>
-        <div><b>276개</b><span>점수 산출</span></div>
-        <div><b>0회</b><span>LLM 호출</span></div>
-      </div>
-      <p>아직 안 터졌지만 <b>지금 오르는 중인</b> 인디게임을 매일 찾아냅니다.
-      모멘텀·품질·화력·스트리머 적합도·숨은보석 5개 축을 따로 점수화합니다.</p>
-      <p class="win-link"><a class="btn" href="https://steamradar.ddns.net" target="_blank" rel="noopener" data-url="steamradar.ddns.net">실제 구동 중인 대시보드 &rarr;</a></p>
-      <div class="knowhow">
-        <p class="kh-label">내가 넣은 노하우</p>
-        <ol class="kh-flow">
-          <li><span class="kh-tag">경험</span><span>사업 PM으로 경쟁작 유료화와 시장을 분석해 왔습니다.</span></li>
-          <li><span class="kh-tag">판단</span><span>Steam 인기 순위는 <b>후행 지표</b>입니다. 거기 올라온 시점엔 이미 늦습니다.</span></li>
-          <li><span class="kh-tag">설계</span><span>흥행의 <b>선행 신호</b>를 5개 축으로 분리하고, <b>이미 알려진 정도는 오히려 감점</b>으로 넣었습니다. 단순 인기순은 Steam이 이미 보여주기 때문입니다.</span></li>
-        </ol>
-      </div>
-    </article>
-
     <article class="win" id="tool-art">
-      <img class="win-shot" src="img/shot-artpm.jpg" alt="아트 PM 에이전트 소개 페이지 화면" width="1200" height="750" loading="lazy" decoding="async">
-      <h3>2. 아트 PM 자동화 툴</h3>
-      <p class="meta">art-pm-tool &middot; NAS 24시간 운영 중</p>
+      <img class="win-shot" src="img/shot-artpm.jpg" alt="개발 공정 자동화 툴 소개 화면" width="1200" height="750" loading="lazy" decoding="async">
+      <h3>1. 개발 공정 자동화 툴</h3>
+      <p class="meta">개발 조직 관리 &middot; 24시간 운영 중</p>
       <div class="figs">
         <div><b>73개</b><span>공정 체크리스트</span></div>
         <div><b>28개</b><span>자동 테스트 통과</span></div>
         <div><b>24시간</b><span>상시 가동</span></div>
       </div>
       <p>배정 → 확인 → 작업물 감지 → PD 승인 → 다음 공정 연결까지,
-      PM이 따라다니며 챙기던 일을 Slack · Kitsu · git 을 잇는 봇이 대신합니다.</p>
+      PM이 따라다니며 챙기던 일을 <b>팀이 이미 쓰는 메신저와 작업 관리 도구</b>에 연결해 자동으로 처리합니다.</p>
       <p class="win-link"><a class="btn" href="https://artpm.tail483624.ts.net" target="_blank" rel="noopener" data-url="artpm.tail483624.ts.net">라이브 데모 보기 &rarr;</a></p>
       <div class="knowhow">
-        <p class="kh-label">내가 넣은 노하우</p>
+        <p class="kh-label">문제와 판단</p>
         <ol class="kh-flow">
           <li><span class="kh-tag">경험</span><span>20명 이하 스튜디오에서 PM 1인이 전 파트와 사업관리를 겸임해 봤습니다.</span></li>
           <li><span class="kh-tag">판단</span><span>병목은 세 가지입니다. 요청을 안 봐서 자기 일인지 모르고, 완료 체크를 안 해서 다음 공정이 멈추고, 결국 <b>PM이 따라다니게</b> 됩니다.</span></li>
-          <li><span class="kh-tag">설계</span><span>공정 연결의 판단 기준을 <b>Slack 버튼이 아니라 Kitsu의 상태 변화</b>에 뒀습니다. 사람이 버튼을 누를 거라 기대하면 자동화는 깨집니다. 재알림도 <b>근무시간 기준</b>으로 계산해 주말을 건너뜁니다.</span></li>
+          <li><span class="kh-tag">설계</span><span>공정 연결의 기준을 <b>사람이 누르는 버튼이 아니라 작업 관리 도구의 상태 변화</b>에 뒀습니다. 사람이 버튼을 누를 거라 기대하면 자동화는 깨집니다. 재알림도 <b>근무시간 기준</b>으로 계산해 주말을 건너뜁니다.</span></li>
         </ol>
       </div>
     </article>
 
-    <article class="win" id="tool-game">
-      <video class="win-video" src="video/yokai-poker.mp4" poster="img/shot-game.jpg"
-             controls playsinline preload="none" width="500" height="964">
-        플레이 영상을 재생할 수 없는 브라우저입니다.
-      </video>
-      <p class="win-link print-only"><a class="btn" href="video/yokai-poker.mp4" data-url="billy7869.github.io/video/yokai-poker.mp4">플레이 영상 보기 &rarr;</a></p>
-      <h3>3. 요괴 포커</h3>
-      <p class="meta">yokai-poker &middot; 모바일 게임 &middot; 개발 중</p>
+    <article class="win" id="tool-steam">
+      <img class="win-shot" src="img/shot-steam.jpg" alt="시장 모니터링 도구 대시보드 화면" width="1200" height="750" loading="lazy" decoding="async">
+      <h3>2. 시장 모니터링 도구</h3>
+      <p class="meta">게임 시장 분석 &middot; 매일 자동 수집 중</p>
       <div class="figs">
-        <div><b>41개</b><span>자동 테스트 통과</span></div>
-        <div><b>8종</b><span>민화 아트</span></div>
-        <div><b>15종</b><span>효과음</span></div>
+        <div><b>1,180개</b><span>수집한 신작</span></div>
+        <div><b>276개</b><span>점수 산출</span></div>
+        <div><b>5개</b><span>평가 축</span></div>
       </div>
-      <p>포커 족보로 싸우는 던전 크롤러입니다. 존 클리어·장비·상점·공포 게이지까지
-      구현하고, 존 1을 완성품 수준의 한 조각으로 만들고 있습니다.</p>
+      <p>아직 안 터졌지만 <b>지금 오르는 중인</b> Steam 인디게임을 매일 찾아냅니다.
+      모멘텀·품질·화력·스트리머 적합도·숨은보석 5개 축을 따로 점수화합니다.</p>
+      <p class="win-link"><a class="btn" href="https://steamradar.ddns.net" target="_blank" rel="noopener" data-url="steamradar.ddns.net">실제 구동 중인 대시보드 &rarr;</a></p>
       <div class="knowhow">
-        <p class="kh-label">내가 넣은 노하우</p>
+        <p class="kh-label">문제와 판단</p>
         <ol class="kh-flow">
-          <li><span class="kh-tag">경험</span><span>스마트폰 게임 초창기, 게임성은 훌륭했지만 <b>BM과 리텐션 설계가 잘못되어 사장된 게임</b>이 있었습니다. 그 내용을 벤치마킹해 개선한 뒤 새롭게 출시할 예정입니다.</span></li>
-          <li><span class="kh-tag">판단</span><span>기본 룰은 그대로 가져가되 <b>캐릭터 컨셉과 세계관은 별도로</b> 세웁니다. 아트는 <b>도트로 구현</b>해, AI로 만들었을 때 눈높이 차이가 크게 나지 않도록 했습니다.</span></li>
-          <li><span class="kh-tag">설계</span><span>모바일 게임용으로 우선 준비 중입니다. <b>1판과 1스테이지의 플레이 사이클에서 핵심 재미를 먼저 설계</b>하고, 거기서 확장시키는 방향으로 잡았습니다.</span></li>
+          <li><span class="kh-tag">경험</span><span>사업 PM으로 경쟁작 유료화와 시장을 분석해 왔습니다.</span></li>
+          <li><span class="kh-tag">판단</span><span>Steam 인기 순위는 <b>후행 지표</b>입니다. 거기 올라온 시점엔 이미 늦습니다.</span></li>
+          <li><span class="kh-tag">설계</span><span>흥행의 <b>선행 신호</b>를 5개 축으로 분리하고, <b>이미 알려진 정도는 오히려 감점</b>으로 넣었습니다. 단순 인기순은 Steam이 이미 보여주기 때문입니다.</span></li>
         </ol>
       </div>
     </article>
@@ -557,38 +527,24 @@
 
 <section id="stack">
   <div class="wrap">
-  <h2>Stack</h2>
-  <p class="lede">쓰는 도구</p>
+  <h2>How</h2>
+  <p class="lede">일하는 방식</p>
 
   <div class="tools">
     <div class="tool">
       <h3>만들 때</h3>
-      <div class="chips">
-        <span class="chip">Claude Code</span>
-        <span class="chip">Python</span>
-        <span class="chip">SQLite</span>
-        <span class="chip">Vite</span>
-      </div>
-      <p>설계와 문제 정의는 직접 하고, 구현은 Claude Code와 함께 합니다. 결정 근거는 매번 문서로 남깁니다.</p>
+      <div class="chips"><span class="chip">Claude Code</span></div>
+      <p>문제 정의와 설계는 직접 하고, 구현은 AI와 함께 합니다. 결정 근거는 매번 문서로 남깁니다.</p>
     </div>
     <div class="tool">
       <h3>붙일 때</h3>
-      <div class="chips">
-        <span class="chip">Slack API</span>
-        <span class="chip">Kitsu</span>
-        <span class="chip">Google Sheets</span>
-        <span class="chip">Steam / Twitch API</span>
-      </div>
-      <p>팀이 이미 쓰는 자리에 붙입니다. 새 화면을 늘리지 않고 Slack·시트처럼 보던 곳으로 결과를 보냅니다.</p>
+      <div class="chips"><span class="chip">Slack</span><span class="chip">Google Sheets</span></div>
+      <p>팀이 이미 쓰는 자리에 붙입니다. 새 화면을 늘리지 않고 메신저·시트처럼 보던 곳으로 결과를 보냅니다.</p>
     </div>
     <div class="tool">
       <h3>돌릴 때</h3>
-      <div class="chips">
-        <span class="chip">Docker</span>
-        <span class="chip">시놀로지 NAS</span>
-        <span class="chip">launchd</span>
-      </div>
-      <p>상시 실행이 필요한 것은 NAS에서 24시간 돌립니다. 맥이 필요한 작업만 launchd로 예약합니다.</p>
+      <div class="chips"><span class="chip">상시 서버</span></div>
+      <p>사람이 챙기지 않아도 매일 자동으로 돌아가게 합니다. 운영에 추가 비용이 들지 않도록 설계했습니다.</p>
     </div>
   </div>
   </div>
@@ -608,7 +564,7 @@
 
 <footer class="wrap">
   조한익 · AI 활용 포트폴리오<br>
-  본 페이지의 수치는 각 프로젝트 저장소의 테스트 결과와 작업 기록에 근거합니다.
+  본 페이지의 수치는 각 도구의 테스트 결과와 운영 기록에 근거합니다.
 </footer>
 
 </body>
